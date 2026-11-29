@@ -20,7 +20,7 @@ The Podman build writes the executable to `release/local-review` and does not in
 
 ## GitHub release automation
 
-`.github/workflows/release.yml` builds native Linux x86_64 and Windows x86_64 binaries for every pushed `v*` tag. It runs tests, generates `SHA256SUMS`, and attaches assets to a pre-release. For an already-created tag, use the **Run workflow** action with the tag name; do not move or recreate a published tag to retrigger a build.
+`.github/workflows/release.yml` builds native Linux x86_64, Windows x86_64, and Apple Silicon macOS aarch64 binaries for every pushed `v*` tag. It runs tests, generates `SHA256SUMS`, and attaches assets to a pre-release. The macOS binary is unsigned and may require users to remove its quarantine attribute after download. For an already-created tag, use the **Run workflow** action with the tag name; do not move or recreate a published tag to retrigger a build.
 
 ## Run the executable
 

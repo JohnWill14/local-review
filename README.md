@@ -17,12 +17,21 @@ The generated binary targets Linux on the container/host architecture. Building 
 
 ## GitHub releases
 
-GitHub Actions builds native x86_64 assets for Linux and Windows whenever a `v*` tag is pushed. The workflow runs tests, attaches both executables and `SHA256SUMS` to a pre-release, and uses these asset names:
+GitHub Actions builds native assets for Linux, Windows, and Apple Silicon macOS whenever a `v*` tag is pushed. The workflow runs tests, attaches the executables and `SHA256SUMS` to a pre-release, and uses these asset names:
 
 - `local-review-v<version>-x86_64-unknown-linux-gnu`
 - `local-review-v<version>-x86_64-pc-windows-msvc.exe`
+- `local-review-v<version>-aarch64-apple-darwin`
 
 For a tag that already exists, run **Actions → Release → Run workflow**, enter the tag (for example, `v0.1.0`), and the workflow will attach assets to the existing draft or release. Verify checksums before distributing downloads.
+
+The macOS binary is not signed or notarized. On Apple Silicon Macs, make it executable and, if macOS blocks a downloaded binary, remove its quarantine attribute before running it:
+
+```sh
+chmod +x local-review-v<version>-aarch64-apple-darwin
+xattr -d com.apple.quarantine local-review-v<version>-aarch64-apple-darwin
+./local-review-v<version>-aarch64-apple-darwin --path /path/to/repository
+```
 
 ## Usage
 
