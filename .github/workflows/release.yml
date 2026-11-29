@@ -49,6 +49,11 @@ jobs:
             executable: local-review.exe
             target: x86_64-pc-windows-msvc
             suffix: .exe
+          - os: macos-14
+            asset_name: macos-aarch64
+            executable: local-review
+            target: aarch64-apple-darwin
+            suffix: ""
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -73,6 +78,12 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/${{ matrix.executable }}" "dist/local-review-${{ needs.resolve.outputs.tag }}-${{ matrix.target }}${{ matrix.suffix }}"
+      - name: Package macOS asset
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp "target/${{ matrix.target }}/release/${{ matrix.executable }}" "dist/local-review-${{ needs.resolve.outputs.tag }}-${{ matrix.target }}${{ matrix.suffix }}"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset_name }}
@@ -90,7 +101,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v5
         with:
-          pattern: "*-x86_64"
+          pattern: "*-*"
           path: dist
           merge-multiple: true
       - name: Generate checksums
